@@ -35,10 +35,13 @@ option_settings:
 **Run the commands**
 ```
 eb init -p python-3.7 kicoma
-eb init
 eb create kicoma-env
 eb status
 ```
+copy CNAME value
+`CNAME: kicoma-env.eba-j2q4pbqw.eu-central-1.elasticbeanstalk.com`
+
+to ALLOWED_HOSTS in the settings file
 
 Create .platform/hooks/predeploy/01_migrations.sh with a content
 ```
@@ -57,3 +60,23 @@ option_settings:
 
 ## Add a DB
 Update settings file
+
+```
+import os
+
+if 'RDS_HOSTNAME' in os.environ:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': os.environ['RDS_DB_NAME'],
+            'USER': os.environ['RDS_USERNAME'],
+            'PASSWORD': os.environ['RDS_PASSWORD'],
+            'HOST': os.environ['RDS_HOSTNAME'],
+            'PORT': os.environ['RDS_PORT'],
+        }
+    }
+```
+
+**Deploy**
+
+`eb deploy`
