@@ -4,6 +4,7 @@
 * DB
   * https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create-deploy-python-rds.html
   * https://www.starwindsoftware.com/blog/deploying-django-project-to-aws-elastic-beanstalk-part-2-database-settings-configuration
+* SSL configuration - https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/configuring-https.html
 
 # How to deploy Django to AWS using Elastic Beanstalk
 
