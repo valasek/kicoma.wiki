@@ -36,13 +36,22 @@ option_settings:
 ```
 eb init -p python-3.7 kicoma
 eb create kicoma-env
-eb setenv DJANGO_SECRET_KEY='some_value_here'
 eb status
 ```
-copy CNAME value
+set CNAME value
 `CNAME: kicoma-env.eba-j2q4pbqw.eu-central-1.elasticbeanstalk.com`
 
-to ALLOWED_HOSTS in the settings file
+```
+eb setenv PYTHONHASHSEED=random
+eb setenv WEB_CONCURRENCY=4
+eb setenv DJANGO_DEBUG=False
+eb setenv DJANGO_SETTINGS_MODULE=config.settings.production
+eb setenv DJANGO_SECRET_KEY="$(openssl rand -base64 64)"
+# Generating a 32 character-long random string without any of the visually similar characters "IOl01":
+eb setenv DJANGO_ADMIN_URL="$(openssl rand -base64 4096 | tr -dc 'A-HJ-NP-Za-km-z2-9' | head -c 32)/"
+# Set this to your CNAME value, e.g. 'kicoma-env.eba-j2q4pbqw.eu-central-1.elasticbeanstalk.com'
+eb setenv DJANGO_ALLOWED_HOSTS=kicoma-env.eba-primifzb.eu-central-1.elasticbeanstalk.com
+```
 
 Create .platform/hooks/predeploy/01_migrations.sh with a content
 ```
@@ -51,7 +60,7 @@ container_commands:
         command: find .platform/hooks/ -type f -iname "*.sh" -exec chmod +x {} \;
 option_settings:
     aws:elasticbeanstalk:application:environment:
-        DJANGO_SETTINGS_MODULE: ebdjango.settings
+        DJANGO_SETTINGS_MODULE: config.settings.production
     aws:elasticbeanstalk:environment:proxy:staticfiles:
         /static: static
         /static_files: static_files
@@ -81,3 +90,7 @@ if 'RDS_HOSTNAME' in os.environ:
 **Deploy**
 
 `eb deploy`
+
+
+# Further resources
+https://stackoverflow.com/questions/64696380/aws-elastic-beanstalk-django-application-health-check-problem
