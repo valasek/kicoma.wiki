@@ -36,6 +36,7 @@ option_settings:
 ```
 eb init -p python-3.7 kicoma
 eb create kicoma-env
+eb setenv DJANGO_SECRET_KEY='some_value_here'
 eb status
 ```
 copy CNAME value
