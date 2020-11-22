@@ -69,6 +69,11 @@ option_settings:
         WSGIPath: ebdjango.wsgi:application
 ```
 
+Comment out 
+CACHES = {...
+in settings/production.py
+or configure Redis on AWS and set REDIS_URL
+
 ## Add a DB
 Update settings file
 
