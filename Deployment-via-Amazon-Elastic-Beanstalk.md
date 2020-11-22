@@ -43,15 +43,13 @@ set CNAME value
 `CNAME: kicoma-env.eba-j2q4pbqw.eu-central-1.elasticbeanstalk.com`
 
 ```
-eb setenv PYTHONHASHSEED=random
-eb setenv WEB_CONCURRENCY=4
-eb setenv DJANGO_DEBUG=False
-eb setenv DJANGO_SETTINGS_MODULE=config.settings.production
+eb setenv PYTHONHASHSEED=random WEB_CONCURRENCY=4 DJANGO_DEBUG=False DJANGO_SETTINGS_MODULE=config.settings.production
 eb setenv DJANGO_SECRET_KEY="$(openssl rand -base64 64)"
 # Generating a 32 character-long random string without any of the visually similar characters "IOl01":
 eb setenv DJANGO_ADMIN_URL="$(openssl rand -base64 4096 | tr -dc 'A-HJ-NP-Za-km-z2-9' | head -c 32)/"
 # Set this to your CNAME value, e.g. 'kicoma-env.eba-j2q4pbqw.eu-central-1.elasticbeanstalk.com'
 eb setenv DJANGO_ALLOWED_HOSTS=kicoma-env.eba-primifzb.eu-central-1.elasticbeanstalk.com
+eb setenv MAILGUN_API_KEY=<API key> MAILGUN_API_URL=<API url> MAILGUN_DOMAIN=<domain>
 ```
 
 Create .platform/hooks/predeploy/01_migrations.sh with a content
