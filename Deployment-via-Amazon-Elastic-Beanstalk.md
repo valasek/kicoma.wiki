@@ -1,4 +1,5 @@
 # Input sources
+* https://cookiecutter-django.readthedocs.io/en/latest/deployment-on-heroku.html
 * Django - https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create-deploy-python-django.html
 * Migrations - https://stackoverflow.com/questions/62442212/aws-elastic-beanstalk-container-commands-failing
 * DB
