@@ -94,7 +94,8 @@ if 'RDS_HOSTNAME' in os.environ:
 **Deploy**
 
 `eb deploy`
-
+or 
+`eb deploy --staged` to deploy from git stage
 
 # Further resources
 https://stackoverflow.com/questions/64696380/aws-elastic-beanstalk-django-application-health-check-problem
